@@ -20,7 +20,7 @@
 
           <ul class="fontplus">
             <li>
-              <a href="javascript:void()" id="btn-decrease"  (click)="increaseFont()" title="Decrease font size">+A</a>
+              <a href="javascript:void()" id="btn-decrease" (click)="increaseFont()" title="Decrease font size">+A</a>
             </li>
             <li>
               <a href="javascript:void()" id="btn-orig" (click)="resetFont()" title="Reset font size">A</a>
@@ -69,8 +69,8 @@
                  id="mega-toggle-block-0">
               <button aria-label="Toggle Menu" style="font-size:34px" (click)="MenuShowHide()" class="mega-toggle-animated mega-toggle-animated-slider" type="button" aria-expanded="false">
                 <!--<span class="mega-toggle-animated-box">
-                <span class="mega-toggle-animated-inner"></span>
-              </span>-->
+                  <span class="mega-toggle-animated-inner"></span>
+                </span>-->
                 <i class="fa fa-navicon" #NavIconsChange></i>
               </button>
             </div>
@@ -108,15 +108,15 @@
                    (click)="goToOurLeaderships()">Our Leadership</a>
               </li>
               <!--<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-column-standard mega-menu-columns-1-of-4 mega-menu-item-430"
-                style="--columns:4; --span:1" id="mega-menu-item-430">
-              <a class="mega-menu-link"
-                 (click)="goToAnnualReport()">Annual Report</a>
-            </li>-->
+                  style="--columns:4; --span:1" id="mega-menu-item-430">
+                <a class="mega-menu-link"
+                   (click)="goToAnnualReport()">Annual Report</a>
+              </li>-->
               <!--<li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-column-standard mega-menu-columns-1-of-4 mega-menu-item-319"
-                style="--columns:4; --span:1" id="mega-menu-item-319">
-              <a class="mega-menu-link"
-                 (click)="goTocontactus()">Contact Details</a>
-            </li>-->
+                  style="--columns:4; --span:1" id="mega-menu-item-319">
+                <a class="mega-menu-link"
+                   (click)="goTocontactus()">Contact Details</a>
+              </li>-->
             </ul>
           </li>
           <li class="mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-menu-item-has-children mega-menu-megamenu mega-align-bottom-left mega-menu-megamenu mega-menu-item-17"
@@ -447,7 +447,7 @@
               </li>
               <li class="mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page mega-menu-column-standard mega-menu-columns-1-of-4 mega-menu-item-531"
                   style="--columns:4; --span:1" id="mega-menu-item-531">
-                <a class="mega-menu-link"  [routerLink]="['/audio-jingles']">
+                <a class="mega-menu-link" [routerLink]="['/audio-jingles']">
                   Audio Jingles
                 </a>
               </li>
@@ -456,13 +456,17 @@
           </li>
 
           <!--<li class="mega-login-btn mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-align-bottom-left mega-menu-flyout mega-menu-item-549 login-btn"
-            id="mega-menu-item-549" [ngClass]="{'mega-current-menu-ancestor': activeMenu === 'about'}">
-          <a class="mega-menu-link"
-             (click)="goTocontactus()" tabindex="0">
-            Enquiry
-          </a>
-        </li>-->
-
+              id="mega-menu-item-549" [ngClass]="{'mega-current-menu-ancestor': activeMenu === 'about'}">
+            <a class="mega-menu-link"
+               (click)="goTocontactus()" tabindex="0">
+              Enquiry
+            </a>
+          </li>-->
+          <li class="mega-home-menu-item mega-menu-item mega-menu-item-type-post_type mega-menu-item-object-page  mega-menu-item-bymega-align-bottom-left mega-menu-flyout mega-menu-item-110 home-menu-item"
+              id="mega-menu-item-110" [class.mega-current-menu-ancestor]="activeMenuId === 'mega-menu-item-110'">
+            <a class="mega-menu-link" (click)="goToMap()"
+               tabindex="0">Map</a>
+          </li>
           <li class="mega-login-btn mega-menu-item mega-menu-item-type-custom mega-menu-item-object-custom mega-align-bottom-left mega-menu-flyout mega-menu-item-285 login-btn"
               id="mega-menu-item-285">
             <a class="mega-menu-link" href="https://sso.rajasthan.gov.in/signin"
@@ -486,7 +490,7 @@
       </div>
 
     </div>
-    
+
   </nav>
 </header>
 
@@ -602,7 +606,7 @@
   <div class="container">
     <div class="row align-items-center">
       <div class="col-md-12">
-        
+
         <p>
           <span>
             Copyright © <span class="dyn_year"></span>  This is the official website of Real Estate Regulatory Authority, Rajasthan. All Rights Reserved.

@@ -23,7 +23,7 @@ export class HomeLayoutComponent {
   increaseCount = 0;
   decreaseCount = 0;
 
-  
+
   maxClicks = 2;
   public language: string = ''
   public langType: string = 'hi'
@@ -31,8 +31,8 @@ export class HomeLayoutComponent {
   sSOLoginDataModel = new SSOLoginDataModel();
   private ssoLoginUserPollingInterval: any;
   private previousSSOUser: string | null = null;
-  fontSize: number = 14; 
-  fontSizeTitle: number = 34; 
+  fontSize: number = 14;
+  fontSizeTitle: number = 34;
   tagsHedingLarge: number = 74;
   IsLogin: boolean = false;
   isMegaOpen = false;
@@ -49,22 +49,22 @@ export class HomeLayoutComponent {
     private breakpointObserver: BreakpointObserver, private el: ElementRef, private loaderService: LoaderService,
     private sanitizer: DomSanitizer, location: PlatformLocation, private modalService: NgbModal, private commonFunctionService: CommonFunctionService,
     private http: HttpClient, public appsettingConfig: AppsettingService, public homeService: HomeService,
-    
+
     private renderer: Renderer2) {
-    
+
   }
 
-   ngOnInit(): void {
-     this.GetVisitorCount();
-     this.GetPatchDate();
-     this.AddVisitorCount();
-     this.router.events
-       .pipe(filter(event => event instanceof NavigationEnd))
-       .subscribe(() => {
-         this.setActiveMenuByRoute();
-       });
+  ngOnInit(): void {
+    this.GetVisitorCount();
+    this.GetPatchDate();
+    this.AddVisitorCount();
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.setActiveMenuByRoute();
+      });
 
-     this.docUrl = this.commonFunctionService.DocUrl;
+    this.docUrl = this.commonFunctionService.DocUrl;
     this.ssoLoginUserPollingInterval = setInterval(() => {
       const currentUser = localStorage.getItem('SSOLoginUser');
       if (currentUser) {
@@ -74,12 +74,12 @@ export class HomeLayoutComponent {
         this.previousSSOUser = currentUser;
         this.checkSSOUser();
       }
-    }, 1000); 
+    }, 1000);
 
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme) {
       this.setTheme(savedTheme);
-     }
+    }
 
 
 
@@ -99,7 +99,7 @@ export class HomeLayoutComponent {
   }
 
   private checkSSOUser(): void {
-    
+
 
     this.sSOLoginDataModel = this.getSSOLoginUser();
 
@@ -129,7 +129,7 @@ export class HomeLayoutComponent {
     this.cookieService.deleteAll();
     try {
       window.location.href = 'https://sso.rajasthan.gov.in/';
-      
+
     }
     catch (Ex) {
       console.log(Ex);
@@ -142,8 +142,8 @@ export class HomeLayoutComponent {
     }
   }
 
-  
-  
+
+
 
   login(): void {
     //this.router.navigate(['/login']);
@@ -216,14 +216,14 @@ export class HomeLayoutComponent {
     this.NavIconsChange.nativeElement.classList.add('fa-navicon');
     this.NavIconsChange.nativeElement.classList.remove('fa-close');
   }
-  
 
 
 
 
 
 
-  
+
+
   increaseFont() {
     if (this.increaseCount < this.maxClicks) {
       this.fontSize += 2;
@@ -231,7 +231,7 @@ export class HomeLayoutComponent {
       this.tagsHedingLarge += 4;
       this.applyFontSize();
       this.increaseCount++;
-      
+
     } else {
       console.log('Max increase reached');
     }
@@ -244,9 +244,9 @@ export class HomeLayoutComponent {
       this.tagsHedingLarge -= 4;
       this.applyFontSize();
       this.decreaseCount++;
-      
+
     } else {
-      
+
     }
   }
   resetFont() {
@@ -273,7 +273,7 @@ export class HomeLayoutComponent {
     tagsHedingLarge.forEach(tag => {
       this.renderer.setStyle(tag, 'font-size', this.tagsHedingLarge + 'px');
     });
-    
+
   }
   private applyFontSize() {
     const tags = document.querySelectorAll(
@@ -295,7 +295,7 @@ export class HomeLayoutComponent {
       this.renderer.setStyle(tag, 'font-size', this.tagsHedingLarge + 'px');
     });
 
-   
+
   }
 
   goToHome(): void {
@@ -306,6 +306,10 @@ export class HomeLayoutComponent {
 
   goToAboutUs(): void {
     this.router.navigate(['AboutUs']);
+  }
+
+  goToMap(): void {
+    this.router.navigate(['Map']);
   }
   //addClass() {
   //  this.isMegaOpen = true;
@@ -341,11 +345,11 @@ export class HomeLayoutComponent {
   }
   goTocontactus() {
     this.router.navigate(['contactus']);
- 
+
   }
   goToGeneralFAQ() {
     this.router.navigate(['GeneralFAQ']);
-    
+
   }
   goToCancellationRefundPolicy() {
     this.router.navigate(['CancellationRefundPolicy']);
@@ -354,7 +358,7 @@ export class HomeLayoutComponent {
 
   goToReplyRespondantResponse() {
     this.router.navigate(['ReplyRespondantResponse']);
- 
+
   }
 
   goToDeflauterList() {
@@ -371,19 +375,19 @@ export class HomeLayoutComponent {
   }
 
   async GetVisitorCount() {
-    
+
     this.Actionkey = 'GetVisitorCount';
     this.loaderService.requestStarted();
 
     try {
       const data: any = await this.homeService.GetVisitorCount(this.Actionkey);
 
-      
+
 
       // If API returns { Data: value }
       this.GetVisitorCountValue = data?.Data ?? 0;
 
-      
+
     }
     catch (error) {
       console.error(error);
@@ -417,7 +421,7 @@ export class HomeLayoutComponent {
   }
 
   async AddVisitorCount() {
-    
+
     this.Actionkey = 'AddVisitorCount';
     this.loaderService.requestStarted();
 
@@ -428,7 +432,7 @@ export class HomeLayoutComponent {
         this.GetVisitorCount();
       }
 
-     
+
 
     }
     catch (error) {
@@ -467,7 +471,7 @@ export class HomeLayoutComponent {
     let parent = li.parentElement?.closest('li.mega-menu-item');
 
     while (parent) {
-      const outerLi =  parent;
+      const outerLi = parent;
       parent = parent.parentElement?.closest('li.mega-menu-item');
     }
 
@@ -540,7 +544,7 @@ export class HomeLayoutComponent {
       this.MenuShowHidePages();
     }
 
-    
+
     else if (url.includes('OrderList') ||
       url.includes('TenderList') ||
       url.includes('ListApplication') ||
@@ -563,6 +567,6 @@ export class HomeLayoutComponent {
       }
     }
   }
-  
+
 
 }

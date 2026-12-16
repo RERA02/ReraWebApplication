@@ -31,7 +31,7 @@ const routes: Routes = [
       { path: 'GeneralFAQ', loadChildren: () => import('./Views/Home/GeneralFAQ/GeneralFAQ.module').then(m => m.GeneralFAQModule), title: 'GeneralFAQ' },
       { path: 'CancellationRefundPolicy', loadChildren: () => import('./Views/Home/CancellationRefundPolicy/CancellationRefundPolicy.module').then(m => m.CancellationRefundPolicyModule), title: 'CancellationRefundPolicy' },
       { path: 'ReplyRespondantResponse', loadChildren: () => import('./Views/Home/ReplyRespondantResponse/ReplyRespondantResponse.module').then(m => m.ReplyRespondantResponseModule), title: 'ReplyRespondantResponse' },
-     /* { path: 'TYOCA1nzXF9TQk59Xbuu', loadChildren: () => import('./Views/Home/LoginProcess/LoginProcess.module').then(m => m.LoginProcessModule), title:'LoginProcess' },*/
+      /* { path: 'TYOCA1nzXF9TQk59Xbuu', loadChildren: () => import('./Views/Home/LoginProcess/LoginProcess.module').then(m => m.LoginProcessModule), title:'LoginProcess' },*/
       { path: 'ProjectList', loadChildren: () => import('./Views/Home/ProjectList/ProjectList.module').then(m => m.ProjectListModule), title: 'ProjectList' },
 
       { path: 'Deflauterlist', loadChildren: () => import('./Views/Home/Deflauterlist/Deflauterlist.module').then(m => m.DeflauterlistModule), title: 'Deflauterlist' },
@@ -44,22 +44,22 @@ const routes: Routes = [
       { path: 'complaintdetails', loadChildren: () => import('./Views/Home/complaintdetails/complaintdetails.module').then(m => m.complaintdetailsModule), title: 'complaintdetails' },
       { path: 'Promotersearch', loadChildren: () => import('./Views/Home/Promotersearch/Promotersearch.module').then(m => m.PromotersearchModule), title: 'Promotersearch' },
       { path: 'ViewAgent', loadChildren: () => import('./Views/Home/ViewAgentNew/ViewAgentNew.module').then(m => m.ViewAgentNewModule), title: 'ViewAgent' },
-        { path: 'CauseList', loadChildren: () => import('./Views/Home/CauseList/CauseList.module').then(m => m.CauseListModule), title: 'CauseList' },
-        { path: 'Summary', loadChildren: () => import('./Views/Home/Summary/Summary.module').then(m => m.SummaryModule), title: 'Summary' },
+      { path: 'CauseList', loadChildren: () => import('./Views/Home/CauseList/CauseList.module').then(m => m.CauseListModule), title: 'CauseList' },
+      { path: 'Summary', loadChildren: () => import('./Views/Home/Summary/Summary.module').then(m => m.SummaryModule), title: 'Summary' },
       { path: 'OrderList', loadChildren: () => import('./Views/Home/OrderList/OrderList.module').then(m => m.OrderListModule), title: 'OrderList' },
       { path: 'UpdatedDailyCauseList', loadChildren: () => import('./Views/Home/UpdatedDailyCauseList/UpdatedDailyCauseList.module').then(m => m.UpdatedDailyCauseListModule), title: 'UpdatedDailyCauseList' },
-        { path: 'TenderList', loadChildren: () => import('./Views/Home/TenderList/TenderList.module').then(m => m.TenderListModule), title: 'TenderList' },
-        { path: 'NotificationPDF', loadChildren: () => import('./Views/Home/NotificationPDF/NotificationPDF.module').then(m => m.NotificationPDFModule), title: 'NotificationPDF' },
+      { path: 'TenderList', loadChildren: () => import('./Views/Home/TenderList/TenderList.module').then(m => m.TenderListModule), title: 'TenderList' },
+      { path: 'NotificationPDF', loadChildren: () => import('./Views/Home/NotificationPDF/NotificationPDF.module').then(m => m.NotificationPDFModule), title: 'NotificationPDF' },
       { path: 'ListApplication', loadChildren: () => import('./Views/Home/ListApplication/ListApplication.module').then(m => m.ListApplicationRoutingModule), title: 'ListApplication' },
       //{ path: 'complaintdetails/complaint_status', loadChildren: () => import('./Views/Home/complaintdetails/complaintdetails.module').then(m => m.complaintdetailsModule), title: 'complaintdetails' },
       { path: 'ViolationofAct', loadChildren: () => import('./Views/Home/ViolationofAct/ViolationofAct.module').then(m => m.ViolationofActModule), title: 'ViolationofAct' },
       { path: 'ViolationActSummary', loadChildren: () => import('./Views/Home/ViolationActSummary/ViolationActSummary.module').then(m => m.ViolationActSummaryModule), title: 'ViolationActSummary' },
-        { path: 'ComplaintBox', loadChildren: () => import('./Views/Home/ComplaintBox/ComplaintBox.module').then(m => m.ComplaintBoxModule), title: 'ComplaintBox' },
-        { path: 'ProjectExtensionView', loadChildren: () => import('./Views/Home/ProjectExtensionView/ProjectExtensionView.module').then(m => m.ProjectExtensionViewModule), title: 'ProjectExtensionView' },
+      { path: 'ComplaintBox', loadChildren: () => import('./Views/Home/ComplaintBox/ComplaintBox.module').then(m => m.ComplaintBoxModule), title: 'ComplaintBox' },
+      { path: 'ProjectExtensionView', loadChildren: () => import('./Views/Home/ProjectExtensionView/ProjectExtensionView.module').then(m => m.ProjectExtensionViewModule), title: 'ProjectExtensionView' },
       { path: 'ProModSummary', loadChildren: () => import('./Views/Home/ProModSummary/ProModSummary.module').then(m => m.ProModSummaryModule), title: 'ProModSummary' },
       { path: 'ViewProject', loadChildren: () => import('./Views/Home/ViewProject/ViewProject.module').then(m => m.ViewProjectModule), title: 'ViewProject' },
-      { path: 'ViewProjectNew', loadChildren: () => import('./Views/Home/ViewProjectNew/ViewProjectNew.module').then(m => m.ViewProjectNewModule), title: 'ViewProjectNew'},
-        { path: 'MapSummary', loadChildren: () => import('./Views/Home/MapSumary/MapSumary.module').then(m => m.MapSumaryModule), title: 'MapSummary' },
+      { path: 'ViewProjectNew', loadChildren: () => import('./Views/Home/ViewProjectNew/ViewProjectNew.module').then(m => m.ViewProjectNewModule), title: 'ViewProjectNew' },
+      { path: 'MapSummary', loadChildren: () => import('./Views/Home/MapSumary/MapSumary.module').then(m => m.MapSumaryModule), title: 'MapSummary' },
       { path: 'APRSummary', loadChildren: () => import('./Views/Home/APRSummary/APRSummary.module').then(m => m.APRSummaryModule), title: 'APRSummary' },
       { path: 'QPRSummary', loadChildren: () => import('./Views/Home/QPRSummary/QPRSummary.module').then(m => m.QPRSummaryModule), title: 'QPRSummary' },
       { path: 'PA_Summary', loadChildren: () => import('./Views/Home/pa-summary/pa-summary.module').then(m => m.PASummaryModule), title: 'PostRegistrationUploadSummary' },
@@ -69,9 +69,10 @@ const routes: Routes = [
 
       { path: 'MyProfile', loadChildren: () => import('./Views/Home/MyProfile/MyProfile.module').then(m => m.MyProfileModule), title: 'MyProfile' },
       { path: 'audio-jingles', loadChildren: () => import('./Views/Home/audio-jingles/audio-jingles-module').then(m => m.AudioJinglesModule) },
+      { path: 'Map', loadChildren: () => import('./Views/Home/Map/map.module').then(m => m.MapModule), title: 'Map' },
     ]
   },
-  
+
   {
     path: '', component: MasterLayoutComponent,
     canActivate: [AuthGuard],
@@ -80,7 +81,7 @@ const routes: Routes = [
         path: 'loader',
         loadChildren: () => import('./Views/Shared/loader/loader.module').then(m => m.LoaderModule)
       },
-     
+
       {
         path: 'Assessment/TestQuestion',
         loadChildren: () => import('./Views/Assessment/AdminLevel/admin-level.module').then(m => m.AssessmentModule),
@@ -99,8 +100,8 @@ const routes: Routes = [
           allowedRoles: [EnumRole.SUPERADMIN, EnumRole.STATENODAL]
         }
       },
-     
-      
+
+
       {
         path: 'Joseeker/AssessmentTest',
         loadChildren: () => import('./Views/Assessment/JoseekerAssessment/Joseeker-assessment.module').then(m => m.JoseekerAssessmentModule),
@@ -110,7 +111,7 @@ const routes: Routes = [
           allowedRoles: [EnumRole.JOBSEEKER]
         }
       },
-      
+
     ]
   },
   {
@@ -118,10 +119,10 @@ const routes: Routes = [
     loadComponent: () => import('./Views/errors/page-not-found/page-not-found.component').then(c => c.PageNotFoundComponent),
     title: 'Access Denied'
   },
- 
-  
-  
- 
+
+
+
+
 
 
   { path: '**', loadComponent: () => import('./Views/errors/page-not-found/page-not-found.component').then(c => c.PageNotFoundComponent), title: '404 - Page not found' },
