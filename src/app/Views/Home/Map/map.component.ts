@@ -19,9 +19,9 @@ export class MapComponent implements OnInit {
 
   }
 
-  ngOnInit(): void {
-    window.location.href =
-      'https://rajdharaa.rajasthan.gov.in/RERAGIS';
+  async ngOnInit() {
+
+
   }
 }
 
