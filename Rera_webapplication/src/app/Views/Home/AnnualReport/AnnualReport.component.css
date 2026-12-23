@@ -1,0 +1,89 @@
+ 
+/* ===== Section ===== */
+.contact-directory {
+  padding: 60px 0;
+  background: #f5f7fb;
+}
+
+/* ===== Table ===== */
+.contact-directory .table {
+  --bs-table-striped-bg: #f3f7fc;
+  --bs-table-hover-bg: #e8f0fa;
+  background: #fff;
+  margin-bottom: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e3e8ef;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(13, 59, 102, 0.08);
+}
+
+.contact-directory .table thead th {
+  background: #0d3b66;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  border: 0;
+  border-bottom: 3px solid #f4a300;
+}
+
+.contact-directory .table tbody td {
+  padding: 14px 20px;
+  color: #333a45;
+  font-size: 15px;
+  vertical-align: middle;
+  border-color: #e3e8ef;
+}
+
+/* Download / View column */
+.contact-directory .table th:last-child,
+.contact-directory .table td:last-child {
+  width: 180px;
+  text-align: center;
+}
+
+/* ===== View / Download button ===== */
+.contact-directory .btn-primary {
+  background: #0d3b66;
+  border-color: #0d3b66;
+  border-radius: 6px;
+  padding: 6px 18px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.contact-directory .btn-primary:hover,
+.contact-directory .btn-primary:focus {
+  background: #f4a300;
+  border-color: #f4a300;
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(244, 163, 0, 0.35);
+}
+
+.contact-directory .btn-primary i {
+  margin-right: 4px;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 767px) {
+  .headerAreaBG { padding: 32px 0; }
+  .headerAreaBG .entry-title { font-size: 24px; }
+
+  .contact-directory { padding: 30px 0; }
+
+  .contact-directory .table thead th,
+  .contact-directory .table tbody td {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .contact-directory .table th:last-child,
+  .contact-directory .table td:last-child {
+    width: 110px;
+  }
+}

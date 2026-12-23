@@ -1,0 +1,17 @@
+  .contact-page { background:#ffffff; padding:18px 0; color:#111827; }
+  .contact-page .rera-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px; margin-bottom:18px; height:calc(100% - 18px); box-shadow:0 2px 10px rgba(15,23,42,.05); }
+  .contact-page .rera-title { display:flex; align-items:center; gap:12px; margin:0 0 18px; padding-bottom:16px; border-bottom:1px dashed #cbd5e1; font-size:22px; font-weight:700; color:#0f172a; }
+  .contact-page .rera-title i { display:inline-flex; align-items:center; justify-content:center; flex:0 0 34px; height:34px; border-radius:8px; background:#eef4fb; color:#334e68; font-size:15px; }
+  .contact-page .rera-card p i { width:22px; color:#0b4f8a; }
+  .contact-page .table-responsive { border:1px solid #1e293b; border-radius:10px; overflow-x:auto; }
+  .contact-page .contact-table { width:100%; margin:0; border-collapse:collapse; font-size:14px; }
+  .contact-page .contact-table thead { background:linear-gradient(180deg,#1e293b,#0f172a); }
+  .contact-page .contact-table th { padding:18px 13px; border:0; background:transparent; color:#fff; font-size:13px; font-weight:700; text-transform:uppercase; text-align:left; }
+  .contact-page .contact-table td { padding:15px 13px; border:0; border-right:2px solid #e2e8f0; text-align:left; vertical-align:middle; }
+  .contact-page .contact-table td:last-child { border-right:0; }
+  .contact-page .contact-table tbody tr:nth-child(odd) { background:#f2f2f2; }
+  .contact-page .contact-table tbody tr:nth-child(even) { background:#f9fafb; }
+  .contact-page .contact-table tbody tr:hover { background:#eaf3fd; }
+  .contact-page .contact-table td:nth-child(2) { font-weight:600; }
+  .contact-page .contact-table td:last-child { color:#1d4ed8; font-weight:600; }
+  .contact-page .contact-table .sr-col { width:80px; }

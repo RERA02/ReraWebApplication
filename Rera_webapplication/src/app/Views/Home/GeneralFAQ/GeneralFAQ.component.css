@@ -1,0 +1,127 @@
+
+/* ===== FAQ Section ===== */
+.faq {
+  padding: 60px 0;
+}
+
+.FaqAccordian {
+  --faq-primary: #0d3b66;
+  --faq-accent: #f4a300;
+  --faq-bg: #ffffff;
+  --faq-border: #e3e8ef;
+  --faq-text: #333a45;
+}
+
+/* Har accordion item ek card jaisa */
+.FaqAccordian .accordion-item {
+  background: var(--faq-bg);
+  border: 1px solid var(--faq-border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(13, 59, 102, 0.06);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.FaqAccordian .accordion-item:hover {
+  box-shadow: 0 6px 18px rgba(13, 59, 102, 0.12);
+}
+
+/* Header button */
+.FaqAccordian .accordion-button {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--faq-primary);
+  background: var(--faq-bg);
+  padding: 18px 22px;
+  border: 0;
+  box-shadow: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.FaqAccordian .accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(244, 163, 0, 0.3);
+}
+
+/* Open hone par active style */
+.FaqAccordian .accordion-button:not(.collapsed) {
+  color: #fff;
+  background: var(--faq-primary);
+  border-left: 5px solid var(--faq-accent);
+}
+
+/* Arrow icon: closed = dark, open = white */
+.FaqAccordian .accordion-button::after {
+  background-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.FaqAccordian .accordion-button:not(.collapsed)::after {
+  filter: brightness(0) invert(1);
+}
+
+/* Content area */
+.FaqAccordian .accordion-body {
+  padding: 22px 26px;
+  color: var(--faq-text);
+  font-size: 15px;
+  line-height: 1.75;
+  background: #fafbfd;
+  border-top: 1px solid var(--faq-border);
+}
+
+/* Question + answer */
+.FaqAccordian .accordion-body p {
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+.FaqAccordian .accordion-body p:last-child {
+  margin-bottom: 0;
+}
+
+.FaqAccordian .accordion-body p > strong:first-child {
+  display: inline-block;
+  color: var(--faq-primary);
+  font-size: 15.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Lists */
+.FaqAccordian .accordion-body ul,
+.FaqAccordian .accordion-body ol {
+  padding-left: 22px;
+  margin-bottom: 18px;
+}
+
+.FaqAccordian .accordion-body li {
+  margin-bottom: 6px;
+}
+
+.FaqAccordian .accordion-body ul li::marker {
+  color: var(--faq-accent);
+}
+
+/* Nested accordion-body (PRELIMINARY section me double hai) */
+.FaqAccordian .accordion-body .accordion-body {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .faq { padding: 30px 0; }
+  .FaqAccordian .accordion-button {
+    font-size: 14px;
+    padding: 14px 16px;
+  }
+  .FaqAccordian .accordion-body {
+    padding: 16px;
+    font-size: 14px;
+  }
+  .FaqAccordian .accordion-body p { text-align: left; }
+}

@@ -1,0 +1,97 @@
+/* ===== Page title (h3) ===== */
+.entry-content > h3 {
+  color: #0d3b66;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+  padding: 40px 0 10px;
+  position: relative;
+}
+
+.entry-content > h3 img {
+  height: 32px;
+  width: auto;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+.entry-content > h3::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: #f4a300;
+  border-radius: 2px;
+  margin: 14px auto 0;
+}
+
+/* ===== Jingle cards ===== */
+.entry-content .card {
+  height: 95%;
+  background: #fff;
+  border: 1px solid #e3e8ef;
+  border-top: 4px solid #0d3b66;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(13, 59, 102, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+}
+
+.entry-content .card:hover {
+  transform: translateY(-5px);
+  border-top-color: #f4a300;
+  box-shadow: 0 10px 24px rgba(13, 59, 102, 0.16);
+}
+
+.entry-content .card-body {
+  padding: 26px 20px 22px;
+}
+
+/* Speaker image */
+.entry-content .card-body img {
+  max-width: 110px !important; /* inline style override */
+  margin-bottom: 18px !important;
+  border-radius: 50%;
+  border: 3px solid #f4a300;
+  padding: 4px;
+  background: #fff;
+}
+
+/* Audio player */
+.entry-content .card-body audio {
+  width: 100%;
+  max-width: 300px;
+  height: 42px;
+  border-radius: 30px;
+  outline: none;
+}
+
+/* Card title */
+.entry-content .card-body h5 {
+  color: #0d3b66;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-top: 18px !important;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 767px) {
+  .entry-content > h3 {
+    font-size: 17px;
+    padding-top: 28px;
+  }
+
+  .entry-content > h3 img {
+    height: 26px;
+  }
+
+  .entry-content .card-body {
+    padding: 20px 14px 18px;
+  }
+
+  .entry-content .card-body h5 {
+    font-size: 15px;
+  }
+}

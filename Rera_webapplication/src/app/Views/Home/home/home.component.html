@@ -1,0 +1,670 @@
+<!--<div class="a-center">
+  <marquee style="font-size: 32px; background-color: #ff3609; color: #fff;"
+           onmouseover="this.stop();"
+           onmouseout="this.start();">
+    “The website is currently under scheduled maintenance from 6 March 2026 at 02:00 PM to 7 March 2026 at 11:00 PM. During this period, the services are temporarily unavailable. We regret the inconvenience.”
+
+  </marquee>
+</div>-->
+
+<div style="background-color:rgb(13 48 75);">
+  <div class="">
+    <marquee behavior="scroll" direction="left" scrollamount="6" onMouseOver="this.stop()" onMouseOut="this.start()"
+      style="    padding-top: 8px; color: #fff;">
+      Download the Official RAJ-RERA Mobile App – Available Now for Android Users.
+      <a href="javascript:void(0)" style="color:orangered" (click)="downloadApk()" class="download-link">
+        Click Here to Download.
+      </a>
+    </marquee>
+
+    <!--<div class="col-md-11 main_marque">
+        <marquee behavior="scroll" direction="left" scrollamount="6" onMouseOver="this.stop()" onMouseOut="this.start()">
+          <p style="color:red;"><b>Due to scheduled maintenance, RERA-related services will remain temporarily unavailable today from 6:00 PM to 8:00 PM.</b></p>
+        </marquee>
+      </div>-->
+
+  </div>
+</div>
+<section class="hero_section">
+  <!-- Top-Right Location Badge (Optional, jaise image me Amer Fort likha hai) -->
+  <!-- <div class="location-badge d-none d-md-block">
+    <i class="fa-solid fa-location-dot"></i> Amer Fort, Jaipur<br>
+    <small>Heritage City, Modern Realty</small>
+  </div> -->
+
+  <div class="container hero-container">
+    <div class="row">
+      <!-- Left Aligned Hero Text -->
+      <div class="col-md-12">
+        <div class="content-wrap">
+          <div class="content-wrap-inner">
+            <p class="welcome-text mb-1">Welcome to</p>
+            <h1 class="hero-title">Rajasthan <span class="text-uppercase">RERA</span></h1>
+            <h4 class="hero-subtitle">Transparent &nbsp;|&nbsp; Accountable &nbsp;|&nbsp; Investor Friendly</h4>
+            <p class="hero-tagline">Regulating Real Estate for a Better Tomorrow</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Centered White Search Card -->
+      <div class="col-md-12 d-flex flex-column align-items-center mt-4">
+        <div class="search-card-wrapper">
+
+          <!-- Main Pill Tabs -->
+          <nav class="hero-nav">
+            <div class="nav nav-tabs pill-tabs" id="nav-tab" role="tablist">
+              <button class="nav-link active" id="nav-proj-tab" data-bs-toggle="tab" data-bs-target="#nav-proj"
+                type="button" role="tab" aria-controls="nav-proj" aria-selected="true">
+                <i class="fa-solid fa-building me-2"></i>Project Search
+              </button>
+              <button class="nav-link" id="nav-agent-tab" data-bs-toggle="tab" data-bs-target="#nav-agent" type="button"
+                role="tab" aria-controls="nav-agent" aria-selected="false" tabindex="-1">
+                <i class="fa-solid fa-user-tie me-2"></i>Agent Search
+              </button>
+              <button class="nav-link" id="nav-complaint-tab" data-bs-toggle="tab" data-bs-target="#nav-complaint"
+                type="button" role="tab" aria-controls="nav-complaint" aria-selected="false" tabindex="-1">
+                <i class="fa-solid fa-folder-open me-2"></i>Complaint Orders
+              </button>
+            </div>
+          </nav>
+
+          <!-- Tab Content -->
+          <div class="tab-content hero-content tabMain pt-3" id="nav-tabContent">
+
+            <!-- ================= PROJECT TAB ================= -->
+            <div class="tab-pane fade show active" id="nav-proj" role="tabpanel" aria-labelledby="nav-proj-tab"
+              tabindex="0">
+
+              <!-- Filter / Advance Filter Sub-tabs -->
+              <nav class="sub-nav mb-3">
+                <div class="nav nav-pills inner-tab" id="nav-tab-inner" role="tablist">
+                  <button class="nav-link active" id="filter-tab" data-bs-toggle="tab" data-bs-target="#filter"
+                    type="button" role="tab" aria-controls="filter" aria-selected="true">Filter</button>
+                  <button class="nav-link" id="adv-filter-tab" data-bs-toggle="tab" data-bs-target="#adv-filter"
+                    type="button" role="tab" aria-controls="adv-filter" aria-selected="false" tabindex="-1">Advance
+                    Filter</button>
+                </div>
+              </nav>
+
+              <div class="tab-content w-100 px-0" id="nav-tabContentinner">
+
+                <!-- Basic Filter -->
+                <div class="tab-pane fade show active" id="filter" role="tabpanel" aria-labelledby="filter-tab"
+                  tabindex="0">
+                  <form action="/ProjectList" method="get" class="mb-0">
+                    <div class="search-item-wrap">
+                      <div class="search-item-block">
+                        <label class="form-label">District</label>
+                        <select class="form-select custom-input" [(ngModel)]="searchModel.districtId" name="districtId"
+                          (change)="onDistrictChange($event)">
+                          <option value="0">--Select--</option>
+                          <option *ngFor="let district of DistrictList" [value]="district.Value">{{ district.Text }}
+                          </option>
+                        </select>
+                      </div>
+
+                      <div class="search-item-block">
+                        <label class="form-label">Tehsil</label>
+                        <select class="form-select custom-input" name="tehsilId" [(ngModel)]="searchModel.tehsilId">
+                          <option value="0">--Select--</option>
+                          <option *ngFor="let tehsil of TehsilList" [value]="tehsil.Value">{{ tehsil.Text }}</option>
+                        </select>
+                      </div>
+
+                      <div class="search-item-block">
+                        <label class="form-label">Project Name</label>
+                        <input type="text" class="form-control custom-input" placeholder="Enter Project Name"
+                          [(ngModel)]="searchModel.projectName" name="projectName" />
+                      </div>
+
+                      <div class="search-item-block">
+                        <label class="form-label">Promoter Name</label>
+                        <input type="text" class="form-control custom-input" placeholder="Enter Promoter Name"
+                          [(ngModel)]="searchModel.promoterName" name="promoterName" />
+                      </div>
+
+                      <div class=" btn-group-block">
+                        <button type="button" id="btnSumbit" class="btn btn-search" (click)="onSearch()">
+                          <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+                        </button>
+                        <button type="button" (click)="resetData()" class="btn btn-reset" title="Reset">
+                          <i class="fa-solid fa-arrow-rotate-right"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Advance Filter -->
+                <div class="tab-pane fade" id="adv-filter" role="tabpanel" aria-labelledby="adv-filter-tab"
+                  tabindex="0">
+                  <form action="/ProjectList" method="get" class="mb-0">
+                    <div class="search-item-wrap mb-3">
+                      <div class="search-item-block">
+                        <label class="form-label">District</label>
+                        <select [(ngModel)]="searchModel.districtId" name="districtId" class="form-select custom-input"
+                          (change)="onDistrictChange($event)">
+                          <option value="0">--Select--</option>
+                          <option *ngFor="let district of DistrictList" [value]="district.Value">{{ district.Text }}
+                          </option>
+                        </select>
+                      </div>
+
+                      <div class="search-item-block">
+                        <label class="form-label">Tehsil</label>
+                        <select [(ngModel)]="searchModel.tehsilId" name="tehsilId" class="form-select custom-input">
+                          <option value="0">--Select--</option>
+                          <option *ngFor="let tehsil of TehsilList" [value]="tehsil.Value">{{ tehsil.Text }}</option>
+                        </select>
+                      </div>
+
+                      <div class="search-item-block">
+                        <label for="projectName" class="form-label">Project Name</label>
+                        <input id="projectName" [(ngModel)]="searchModel.projectName" name="projectName"
+                          class="form-control custom-input" placeholder="Project Name">
+                      </div>
+
+                      <div class="search-item-block">
+                        <label for="promoter_name" class="form-label">Promoter Name</label>
+                        <input id="promoter_name" [(ngModel)]="searchModel.promoterName" name="promoterName"
+                          class="form-control custom-input" placeholder="Promoter Name">
+                      </div>
+                    </div>
+
+                    <div class="search-item-wrap">
+                      <div class="search-item-block">
+                        <label for="registration_no" class="form-label">Registration No.</label>
+                        <input id="registration_no" [(ngModel)]="searchModel.registrationNo" name="registrationNo"
+                          class="form-control custom-input" placeholder="Registration No.">
+                      </div>
+
+                      <div class="search-item-block">
+                        <label for="project_type" class="form-label">Project Type</label>
+                        <select id="project_type" class="form-select custom-input" [(ngModel)]="searchModel.projectType"
+                          name="projectType">
+                          <option value="0">--Select--</option>
+                          <option value="1">Group Housing</option>
+                          <option value="2">Mixed</option>
+                          <option value="3">Commercial</option>
+                          <option value="4">Plotted</option>
+                        </select>
+                      </div>
+
+                      <div class="search-item-block">
+                        <label for="status" class="form-label">Project Status</label>
+                        <select id="status" [(ngModel)]="searchModel.status" name="status"
+                          class="form-select custom-input">
+                          <option value="0">--Select--</option>
+                          <option value="33">In Progress</option>
+                          <option value="66">Completed</option>
+                          <option value="5">Revoke</option>
+                          <option value="6">Suspended</option>
+                          <option value="7">Lapsed</option>
+                        </select>
+                      </div>
+
+                      <div class="btn-group-block">
+                        <button type="submit" class="btn btn-search" (click)="AdvanceonSearch()">
+                          <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+                        </button>
+                        <button type="button" (click)="resetData()" class="btn btn-reset" title="Reset">
+                          <i class="fa-solid fa-arrow-rotate-right"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+              </div>
+            </div>
+            <!-- End of Project Tab -->
+
+            <!-- ================= AGENT TAB ================= -->
+            <div class="tab-pane fade" id="nav-agent" role="tabpanel" aria-labelledby="nav-agent-tab" tabindex="0">
+              <div class="search-item-wrap">
+                <div class="search-item-block">
+                  <label class="form-label">District</label>
+                  <select name="districtId" class="form-select custom-input" [(ngModel)]="AgentsearchModel.districtId"
+                    (change)="onAgentDistrictChange($event)">
+                    <option value="0">--Select--</option>
+                    <option *ngFor="let district of AgentDistrictList" [value]="district.Value">{{ district.Text }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="search-item-block">
+                  <label class="form-label">Tehsil</label>
+                  <select class="form-select custom-input" [(ngModel)]="AgentsearchModel.tehsilId" name="tehsilId">
+                    <option value="0">--Select--</option>
+                    <option *ngFor="let tehsil of AgentTehsilList" [value]="tehsil.Value">{{ tehsil.Text }}</option>
+                  </select>
+                </div>
+
+                <div class="search-item-block">
+                  <label for="agentName" class="form-label">Agent Name</label>
+                  <input id="agentName" [(ngModel)]="AgentsearchModel.agentName" name="agentName"
+                    class="form-control custom-input" placeholder="Enter Agent Name" autocomplete="off">
+                </div>
+
+                <div class="search-item-block">
+                  <label for="registration-no" class="form-label">Registration No.</label>
+                  <input id="registration-no" [(ngModel)]="AgentsearchModel.registrationNo" name="registrationNo"
+                    class="form-control custom-input" placeholder="Registration No." autocomplete="off">
+                </div>
+
+                <div class=" btn-group-block">
+                  <button type="submit" (click)="onAgentSearch()" class="btn btn-search">
+                    <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+                  </button>
+                  <button type="button" (click)="resetData()" class="btn btn-reset" title="Reset">
+                    <i class="fa-solid fa-arrow-rotate-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- End of Agent Tab -->
+
+            <!-- ================= COMPLAINT TAB ================= -->
+            <div class="tab-pane fade" id="nav-complaint" role="tabpanel" aria-labelledby="nav-complaint-tab"
+              tabindex="0">
+              <div class="search-item-wrap">
+                <div class="search-item-block">
+                  <label for="compalaint_no" class="form-label">Complaint No.</label>
+                  <input id="compalaint_no" [(ngModel)]="_ComplaintdetailsSearchModel.compalaint_no"
+                    name="compalaint_no" class="form-control custom-input" placeholder="Complaint No.">
+                </div>
+
+                <div class="search-item-block">
+                  <label for="complaint_status" class="form-label">Complaint Status</label>
+                  <select id="complaint_status" class="form-select custom-input"
+                    [(ngModel)]="_ComplaintdetailsSearchModel.complaint_status" name="complaint_status">
+                    <option value="">Select</option>
+                    <option value="disposed">Disposed</option>
+                    <option value="pending">Pending</option>
+                  </select>
+                </div>
+
+                <div class="search-item-block">
+                  <label for="complainant" class="form-label">Complainant</label>
+                  <input id="complainant" name="complainant" [(ngModel)]="_ComplaintdetailsSearchModel.complainant"
+                    class="form-control custom-input" placeholder="Complainant Name">
+                </div>
+
+                <div class="search-item-block">
+                  <label for="respondent_name" class="form-label">Respondent Name</label>
+                  <input id="respondent_name" [(ngModel)]="_ComplaintdetailsSearchModel.respondent_name"
+                    name="respondent_name" class="form-control custom-input" placeholder="Respondent Name">
+                </div>
+
+                <div class=" btn-group-block">
+                  <button type="submit" (click)="onComplaintdetailsSearch()" class="btn btn-search">
+                    <i class="fa-solid fa-magnifying-glass me-1"></i> Search
+                  </button>
+                  <button type="button" (click)="resetData()" class="btn btn-reset" title="Reset">
+                    <i class="fa-solid fa-arrow-rotate-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- End of Complaint Tab -->
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spotlight Marquee Bar -->
+  <div class="header-marque">
+    <div class="  spotlight">SPOTLIGHT</div>
+    <marquee onMouseOver="this.stop()" onMouseOut="this.start()">
+      <p class="m-0">Detailed video to know all the information related to filing a online complaint in Rajasthan RERA,
+        Click on <a href="https://youtu.be/qFLka0B0oDk" style="color:orangered; font-weight:600"
+          target="_blank">https://youtu.be/qFLka0B0oDk</a></p>
+    </marquee>
+  </div>
+</section>
+<div class="section-flexm">
+  <div>
+    <section class="service-grid" aria-label="Rajasthan RERA services">
+      <article class="service-card tone-emerald"><span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2"
+            aria-hidden="true">
+            <path d="M10 12h4"></path>
+            <path d="M10 8h4"></path>
+            <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+            <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2">
+            </path>
+            <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+          </svg></span>
+        <h2>Registered Projects</h2>
+        <p>Search and view details of all RERA registered real estate projects in Rajasthan.</p><a
+          class="service-action" [routerLink]="['/ProjectList']" [queryParams]="{ status: 0 }"><span>Search Projects</span><svg
+            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-arrow-right" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg></a><img class="service-photo" src="assets/images/service-11.webp" alt="" width="1536" height="160"
+          loading="lazy">
+      </article>
+      <article class="service-card tone-violet"><span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round" aria-hidden="true">
+            <circle cx="12" cy="8" r="5"></circle>
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+          </svg></span>
+        <h2>Registered Agents</h2>
+        <p>Search and verify registered real estate agents in Rajasthan.</p><a class="service-action"
+          [routerLink]="['/AgentList']"><span>Search Agents</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg></a><img class="service-photo" src="assets/images/service-31.webp" alt="" width="1536" height="160"
+          loading="lazy">
+      </article>
+
+      <article class="service-card tone-orange"><span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true">
+            <path
+              d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z">
+            </path>
+            <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+            <path d="M10 9H8"></path>
+            <path d="M16 13H8"></path>
+            <path d="M16 17H8"></path>
+          </svg></span>
+        <h2>RERA Complaint Registration</h2>
+        <p>File a complaint against promoter, agent or project.</p><a class="service-action"
+          href="https://sso.rajasthan.gov.in/signin"><span>Register Complaint</span><svg xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg></a><img class="service-photo" src="assets/images/utility-2.webp" alt="" width="1536" height="160"
+          loading="lazy">
+      </article>
+      <!-- <article class="service-card tone-cyan"><span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg"
+								width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+								stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-check"
+								aria-hidden="true">
+								<rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+								<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+								<path d="m9 14 2 2 4-4"></path>
+							</svg></span>
+						<h2>Check Complaint Status</h2>
+						<p>Track the status of your registered complaint.</p><a class="service-action"
+							href="#dashboard-complaints"><span>Check Status</span><svg xmlns="http://www.w3.org/2000/svg"
+								width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+								stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"
+								aria-hidden="true">
+								<path d="M5 12h14"></path>
+								<path d="m12 5 7 7-7 7"></path>
+							</svg></a><img class="service-photo" src="./images/utility-3.webp" alt="" width="1536" height="160"
+							loading="lazy">
+					</article> -->
+      <article class="service-card tone-rose"><span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-round" aria-hidden="true">
+            <circle cx="12" cy="8" r="5"></circle>
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+          </svg></span>
+        <h2>Defaulter Promoters</h2>
+        <p>View list of defaulter promoters and ongoing action details.</p><a class="service-action"
+          (click)="goToDeflauterList()"><span>View Defaulters</span><svg xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg></a><img class="service-photo" src="assets/images/service-2.webp" alt="" width="1536" height="160"
+          loading="lazy">
+      </article>
+
+      <!-- <article class="service-card tone-blue"><span class="service-icon"><svg xmlns="http://www.w3.org/2000/svg"
+								width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+								stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list"
+								aria-hidden="true">
+								<rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+								<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+								<path d="M12 11h4"></path>
+								<path d="M12 16h4"></path>
+								<path d="M8 11h.01"></path>
+								<path d="M8 16h.01"></path>
+							</svg></span>
+						<h2>Latest Updates</h2>
+						<p>Get the latest notifications, circulars, orders and important information.</p><a
+							class="service-action" href="#latest-updates"><span>View Updates</span><svg
+								xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+								stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+								class="lucide lucide-arrow-right" aria-hidden="true">
+								<path d="M5 12h14"></path>
+								<path d="m12 5 7 7-7 7"></path>
+							</svg></a><img class="service-photo" src="./images/utility-1.webp" alt="" width="1536" height="160"
+							loading="lazy">
+					</article> -->
+
+    </section>
+    <section class="dashboard-grid" aria-label="Rajasthan RERA updates and figures">
+      <article class="dashboard-panel metric-panel tone-emerald" id="dashboard-projects">
+        <div class="dashboard-heading">
+          <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-building2 lucide-building-2" aria-hidden="true">
+              <path d="M10 12h4"></path>
+              <path d="M10 8h4"></path>
+              <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+              <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2">
+              </path>
+              <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+            </svg>Registered Projects</h2><a [routerLink]="['/ProjectList']" [queryParams]="{ status: 0 }">View All <svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-arrow-right" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg></a>
+        </div>
+        <div class="metric-feature"><span class="metric-round-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="lucide lucide-building2 lucide-building-2" aria-hidden="true">
+              <path d="M10 12h4"></path>
+              <path d="M10 8h4"></path>
+              <path d="M14 21v-3a2 2 0 0 0-4 0v3"></path>
+              <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2">
+              </path>
+              <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path>
+            </svg></span><span class="metric-number"><strong>{{ProjectCount | number:'1.0-0':'en-IN'}}</strong><small>Total Registered
+              Projects</small></span><img src="assets/images/service-11.webp" alt="" loading="lazy" width="1536"
+            height="160"></div>
+        
+      </article>
+      <article class="dashboard-panel metric-panel tone-violet" id="dashboard-agents">
+        <div class="dashboard-heading">
+          <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-user-round" aria-hidden="true">
+              <circle cx="12" cy="8" r="5"></circle>
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+            </svg>Registered Agents</h2><a routerLink="/AgentList">View All <svg xmlns="http://www.w3.org/2000/svg"
+              width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg></a>
+        </div>
+        <div class="metric-feature"><span class="metric-round-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="lucide lucide-user-round" aria-hidden="true">
+              <circle cx="12" cy="8" r="5"></circle>
+              <path d="M20 21a8 8 0 0 0-16 0"></path>
+            </svg></span><span class="metric-number"><strong>{{AgentCount | number:'1.0-0':'en-IN'}}</strong><small>Total Registered
+              Agents</small></span><img src="assets/images/service-3.webp" alt="" loading="lazy" width="1536"
+            height="160"></div>
+        <!-- <div class="metric-stats">
+							<div class="mini-stat"><span class="mini-stat-icon"><svg xmlns="http://www.w3.org/2000/svg"
+										width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+										stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+										class="lucide lucide-badge-check" aria-hidden="true">
+										<path
+											d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z">
+										</path>
+										<path d="m9 12 2 2 4-4"></path>
+									</svg></span><span><strong>4,782</strong><small>Active Agents</small></span></div>
+							<div class="mini-stat"><span class="mini-stat-icon"><svg xmlns="http://www.w3.org/2000/svg"
+										width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+										stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+										class="lucide lucide-badge-check" aria-hidden="true">
+										<path
+											d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z">
+										</path>
+										<path d="m9 12 2 2 4-4"></path>
+									</svg></span><span><strong>434</strong><small>Suspended / Cancelled</small></span></div>
+						</div> -->
+      </article>
+      <article class="dashboard-panel metric-panel tone-cyan" id="dashboard-complaints">
+        <div class="dashboard-heading">
+          <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-clipboard-list" aria-hidden="true">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+              </path>
+              <path d="M12 11h4"></path>
+              <path d="M12 16h4"></path>
+              <path d="M8 11h.01"></path>
+              <path d="M8 16h.01"></path>
+            </svg>Registered Complaints</h2><a (click)="goToComplaintsDisposed()">View All <svg
+              xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-arrow-right" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg></a>
+        </div>
+        <div class="metric-feature">
+          <span class="metric-round-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-clipboard-list" aria-hidden="true">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+              </path>
+              <path d="M12 11h4"></path>
+              <path d="M12 16h4"></path>
+              <path d="M8 11h.01"></path>
+              <path d="M8 16h.01"></path>
+            </svg>
+          </span>
+          <span class="metric-number" style="width:100%;">
+            <strong>3,984</strong>
+            <small>Total Complaints </small>
+          </span>
+
+          <span class="metric-round-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-clipboard-list" aria-hidden="true">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+              </path>
+              <path d="M12 11h4"></path>
+              <path d="M12 16h4"></path>
+              <path d="M8 11h.01"></path>
+              <path d="M8 16h.01"></path>
+            </svg>
+          </span>
+          <span class="metric-number" style="width:100%;">
+            <strong>{{ComplaintCount | number:'1.0-0':'en-IN'}}</strong>
+            <small style="white-space:nowrap;">Total Disposed </small>
+          </span>
+          <img src="assets/images/utility-3.webp" alt="" loading="lazy" width="1536" height="160">
+        </div>
+         
+      </article>
+
+ 
+
+    </section>
+  </div>
+  <article class="dashboard-panel updates-panel" id="latest-updates">
+    <div class="dashboard-heading">
+      <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="lucide lucide-newspaper" aria-hidden="true">
+          <path d="M15 18h-5"></path>
+          <path d="M18 14h-8"></path>
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2">
+          </path>
+          <rect width="8" height="4" x="10" y="6" rx="1"></rect>
+        </svg> Latest Updates</h2><a href="#latest-updates-list">View All <svg xmlns="http://www.w3.org/2000/svg"
+          width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg></a>
+    </div>
+    <marquee onmouseover="this.stop()" onmouseout="this.start()" direction="up">
+
+
+      <ul id="latest-updates-list" class="updates-list">
+        <li><time>12 Sep 2025</time><span>Extension of last date for project registration (For ongoing
+            projects)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-move-right" aria-hidden="true">
+            <path d="M18 8L22 12L18 16"></path>
+            <path d="M2 12H22"></path>
+          </svg></li>
+        <li><time>08 Sep 2025</time><span>New guidelines for project registration (Amendment
+            2025)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-move-right" aria-hidden="true">
+            <path d="M18 8L22 12L18 16"></path>
+            <path d="M2 12H22"></path>
+          </svg></li>
+        <li><time>03 Sep 2025</time><span>RERA Rajasthan Annual Report 2024-25 now available</span><svg
+            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-move-right" aria-hidden="true">
+            <path d="M18 8L22 12L18 16"></path>
+            <path d="M2 12H22"></path>
+          </svg></li>
+        <li><time>28 Aug 2025</time><span>Important notice regarding Grievance Redressal
+            Mechanism</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-move-right" aria-hidden="true">
+            <path d="M18 8L22 12L18 16"></path>
+            <path d="M2 12H22"></path>
+          </svg></li>
+      </ul>
+    </marquee>
+  </article>
+</div>
+
+
+
+<section class="logo-section">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 my-2 logo-item">
+        <a href="https://sampark.rajasthan.gov.in/" target="_blank"><img src="assets/images/samparkLogo.png"
+            class="img-fluid"></a>
+      </div>
+      <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 my-2 logo-item">
+        <a href="https://reat.rajasthan.gov.in/" target="_blank"><img src="assets/images/real-estate-logo.png"
+            class="img-fluid"></a>
+      </div>
+
+      <div class="col-xxl-4 col-xl-4 col-lg-4 col-md-4 col-sm-4 col-12 my-2 logo-item">
+        <a href="https://www.india.gov.in/" target="_blank"><img src="assets/images/rti-gov.png" class="img-fluid"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- End of Card Section -->

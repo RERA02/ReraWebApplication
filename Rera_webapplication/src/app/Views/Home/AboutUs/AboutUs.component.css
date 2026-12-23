@@ -1,0 +1,110 @@
+ 
+
+  .entry-content.container {
+    max-width: 1500px;
+    margin: 0 auto 60px auto;
+    padding: 35px 40px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #334155;
+    line-height: 1.75;
+    font-size: 15.5px;
+  }
+
+  /* Main Centered Heading */
+  .entry-content.container > h3:first-of-type {
+    color: #1e3a8a;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding-bottom: 14px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    position: relative;
+  }
+
+  .entry-content.container > h3:first-of-type::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 3px;
+    background-color: #d97706;
+  }
+
+  /* Section Headings (1 to 9) */
+  .entry-content.container h3:not(:first-of-type) {
+    color: #0f172a;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 14px;
+    padding: 10px 16px;
+    background-color: #f8fafc;
+    border-left: 4px solid #1e3a8a;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .entry-content.container p {
+    margin-bottom: 14px;
+    text-align: justify;
+  }
+
+  /* Main Bullet Lists */
+  .entry-content.container > ul {
+    margin: 12px 0 20px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  .entry-content.container > ul > li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 10px;
+  }
+
+  .entry-content.container > ul > li::before {
+    content: "▸";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: #d97706;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  /* Nested Bullet List (Section 7) */
+  .entry-content.container ul ul {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-left: 20px;
+    border-left: 2px solid #cbd5e1;
+    list-style-type: disc;
+  }
+
+  .entry-content.container ul ul li {
+    margin-bottom: 7px;
+    color: #475569;
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .entry-content.container {
+      padding: 22px 18px;
+      margin: 0 12px 40px 12px;
+    }
+    .headerAreaBG .entry-title {
+      font-size: 1.75rem;
+    }
+    .entry-content.container > h3:first-of-type {
+      font-size: 1.35rem;
+    }
+    .entry-content.container p {
+      text-align: left;
+    }
+  }

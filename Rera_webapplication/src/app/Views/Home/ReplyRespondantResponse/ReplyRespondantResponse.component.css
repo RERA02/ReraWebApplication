@@ -1,0 +1,62 @@
+  .secondary-page { background:#f1f5fa; padding-top:18px; padding-bottom:18px; color:#111827; }
+  .secondary-page .custom-nav,
+  .secondary-page .custom-body { align-self:flex-start; }
+  .secondary-page .custom-nav > *,
+  .secondary-page .list-view { }
+  .secondary-page .custom-nav { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:20px; box-shadow:0 2px 10px rgba(15,23,42,.05); }
+  .secondary-page .list-view { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px; box-shadow:0 2px 10px rgba(15,23,42,.05); }
+
+  /* ===== Filters ===== */
+  .secondary-page .head { display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; margin-bottom:14px; border-bottom:1px solid #e2e8f0; }
+  .secondary-page .head h2 { margin:0; display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700; color:#0f172a; }
+  .secondary-page .head h2 i,
+  .secondary-page .list-view header h2 i { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px; background:#eef4fb; color:#0b4f8a; font-size:15px; }
+  .secondary-page .clear a { color:#0ea5e9; font-weight:600; cursor:pointer; text-decoration:none; }
+  .secondary-page .clear a:hover { text-decoration:underline; }
+  .secondary-page .form-label { font-size:13px; font-weight:600; color:#475569; margin-bottom:6px; }
+  .secondary-page .form-control,
+  .secondary-page .form-select { background:#f8fafc; border:1px solid #dbe3ee; border-radius:8px; padding:10px 12px; font-size:14px; }
+  .secondary-page .form-control:focus,
+  .secondary-page .form-select:focus { border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); background:#fff; }
+  .secondary-page .btn-primary { background:#1d4ed8; border-color:#1d4ed8; border-radius:8px; font-weight:600; padding:10px 16px; }
+  .secondary-page .btn-primary:hover { background:#1e40af; border-color:#1e40af; }
+
+  /* ===== List heading ===== */
+  .secondary-page .list-view header { margin-bottom:18px; padding-bottom:16px; border-bottom:1px dashed #cbd5e1; }
+  .secondary-page .list-view header h2 { margin:0; display:flex; align-items:center; gap:12px; font-size:24px; font-weight:700; color:#0f172a; }
+  .secondary-page .panel { border:0; box-shadow:none; background:transparent; }
+  .secondary-page .panel-heading { background:transparent; border:0; padding:0 0 12px; font-size:16px; font-weight:700; color:#0f4c75; }
+
+  /* ===== Tables ===== */
+  .secondary-page .reply-cuse-tbl { overflow-x:auto; }
+  .secondary-page .reply-cuse-tbl table { margin:0; border-collapse:separate; border-spacing:0; width:100%; border:1px solid #1e293b; border-radius:10px; overflow:hidden; }
+  .secondary-page .reply-cuse-tbl thead th { background:#172033; color:#fff; border:0; padding:16px 13px; font-size:13px; font-weight:700; text-transform:uppercase; }
+  .secondary-page .reply-cuse-tbl tbody td { padding:14px 13px; border:0; border-right:2px solid #e2e8f0; vertical-align:middle; font-size:14px; }
+  .secondary-page .reply-cuse-tbl tbody td:last-child { border-right:0; }
+  .secondary-page .reply-cuse-tbl tbody tr:nth-child(odd) td { background:#fff; }
+  .secondary-page .reply-cuse-tbl tbody tr:nth-child(even) td { background:#f9fafb; }
+  .secondary-page .reply-cuse-tbl tbody tr:hover td { background:#eaf3fd; }
+
+  /* ===== Action buttons ===== */
+  .secondary-page td .btn-sm { border-radius:6px; font-weight:600; font-size:12px; padding:6px 10px; border:0; }
+  .secondary-page td .btn-info { background:#dbeafe; color:#1d4ed8; }
+  .secondary-page td .btn-warning { background:#fef3c7; color:#b45309; }
+  .secondary-page td .btn-success { background:#d1fae5; color:#047857; }
+  .secondary-page td .btn-sm:hover { filter:brightness(.95); }
+
+  /* ===== Pagination ===== */
+  .secondary-page .pagination { margin:0; gap:4px; }
+  .secondary-page .page-link { cursor:pointer; color:#172033; border:1px solid #dbe3ee; border-radius:6px !important; font-size:13px; }
+  .secondary-page .page-item.active .page-link { background:#172033; border-color:#172033; color:#fff; }
+  .secondary-page .page-item.disabled .page-link { color:#94a3b8; pointer-events:none; }
+
+  /* ===== Modals (ng-template) =====
+     Modals render outside this component, so keep this in global styles.scss if it does not apply. */
+  .modal-header { background:#172033; color:#fff; font-weight:700; font-size:16px; border:0; border-radius:10px 10px 0 0; }
+  .modal-header .btn-close { filter:invert(1); }
+  .modal-body .table thead th { background:#172033; color:#fff; border-color:#172033; font-size:13px; text-transform:uppercase; }
+  .modal-body .table tbody tr:nth-child(odd) td { background:#f2f2f2; }
+  .modal-body .table tbody tr:nth-child(even) td { background:#f9fafb; }
+  .modal-body .btn-primary { background:#1d4ed8; border-color:#1d4ed8; border-radius:8px; }
+  .modal-body .btn-danger { border-radius:8px; }
+  .modal-footer { border-top:1px solid #e2e8f0; }

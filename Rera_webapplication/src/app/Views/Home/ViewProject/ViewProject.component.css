@@ -1,0 +1,514 @@
+/* =====================================================
+   PROJECT DETAILS PAGE - Creative Redesign
+   Scope: .SearchProjectAll  (HTML change ki zaroorat nahi)
+   ===================================================== */
+
+.SearchProjectAll {
+  --pd-primary: #0d3b66;
+  --pd-primary-2: #145a9c;
+  --pd-accent: #f4a300;
+  --pd-bg: #f4f7fb;
+  --pd-card: #ffffff;
+  --pd-line: #e1e8f0;
+  --pd-tint: #eef4fa;
+  --pd-text: #2b3440;
+  --pd-muted: #6b7a8c;
+  --pd-radius: 12px;
+  --pd-shadow: 0 4px 16px rgba(13, 59, 102, 0.08);
+
+  background: var(--pd-bg);
+  padding: 30px 0 60px;
+  color: var(--pd-text);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* ================= Breadcrumb ================= */
+.SearchProjectAll .breadcrumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: var(--pd-card);
+  border: 1px solid var(--pd-line);
+  border-radius: 30px;
+  padding: 8px 20px;
+  margin: 0 0 22px;
+  list-style: none;
+  box-shadow: 0 2px 8px rgba(13, 59, 102, 0.05);
+}
+.SearchProjectAll .breadcrumb > li { display: inline-block; font-size: 13px; }
+.SearchProjectAll .breadcrumb > li + li::before {
+  content: "\203A";
+  color: var(--pd-accent);
+  font-weight: 700;
+  padding: 0 8px;
+}
+.SearchProjectAll .breadcrumb a { color: var(--pd-primary-2); text-decoration: none; font-weight: 600; }
+.SearchProjectAll .breadcrumb a:hover { color: var(--pd-accent); }
+.SearchProjectAll .breadcrumb .active { color: var(--pd-muted); }
+
+/* ================= Main panel ================= */
+.SearchProjectAll .addProject { counter-reset: sec; }
+
+.SearchProjectAll .panel,
+.SearchProjectAll .panel-primary {
+  background: var(--pd-card);
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 28px rgba(13, 59, 102, 0.1);
+}
+
+/* Panel heading (top banner) */
+.SearchProjectAll .panel-primary > .panel-heading {
+  position: relative;
+  background: linear-gradient(120deg, var(--pd-primary) 0%, var(--pd-primary-2) 100%) !important;
+  color: #fff !important;
+  border: 0;
+  padding: 20px 28px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.SearchProjectAll .panel-primary > .panel-heading::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--pd-accent), transparent 70%);
+}
+
+/* Inline-styled secondary headings (Gantt, Approval Docs, etc.) */
+.SearchProjectAll .heading-panal,
+.SearchProjectAll [style*="background-color:#337ab7"] {
+  background: linear-gradient(120deg, var(--pd-primary), var(--pd-primary-2)) !important;
+  color: #fff !important;
+  padding: 14px 24px !important;
+  font-size: 15px;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  border-left: 5px solid var(--pd-accent);
+}
+
+.SearchProjectAll .panel-body { padding: 28px; background: var(--pd-card); }
+
+/* Nested panels (Approval documents etc.) */
+.SearchProjectAll .panel-body .panel-primary {
+  box-shadow: none;
+  border: 1px solid var(--pd-line);
+  border-radius: var(--pd-radius);
+}
+
+/* ================= Logo header ================= */
+.SearchProjectAll .panel-body > .text-center:first-child {
+  background: linear-gradient(180deg, var(--pd-tint), #fff);
+  border: 1px dashed #c9d8e8;
+  border-radius: var(--pd-radius);
+  padding: 20px 10px 8px;
+  margin-bottom: 30px !important;
+}
+.SearchProjectAll .panel-body > .text-center:first-child img {
+  background: #fff;
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 4px 14px rgba(13, 59, 102, 0.15);
+}
+.SearchProjectAll .panel-body > .text-center:first-child p {
+  margin: 10px 0 0;
+  font-weight: 700;
+  color: var(--pd-primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+/* ================= Section headings ================= */
+/* Main sections: numbered badge */
+.SearchProjectAll .mainHeading {
+  counter-increment: sec;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 40px 0 20px;
+  padding: 12px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--pd-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 2px solid var(--pd-line);
+  position: relative;
+}
+.SearchProjectAll .mainHeading::before {
+  content: "0" counter(sec);
+  flex: none;
+  width: 44px; height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pd-accent), #ffc94d);
+  color: #fff;
+  font-size: 17px;
+  box-shadow: 0 4px 10px rgba(244, 163, 0, 0.4);
+}
+.SearchProjectAll .mainHeading::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 120px; height: 2px;
+  background: var(--pd-accent);
+}
+
+/* Table headings (dark ribbon) */
+.SearchProjectAll .TableHeading {
+  display: block;
+  margin: 30px 0 0;
+  padding: 12px 20px;
+  background: linear-gradient(120deg, var(--pd-primary), var(--pd-primary-2));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+  border-radius: 10px 10px 0 0;
+  border-left: 5px solid var(--pd-accent);
+}
+.SearchProjectAll .TableHeading + .table-responsive,
+.SearchProjectAll .TableHeading + .values-table-normal .table-responsive {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+/* Heading inside a td (Work experience, Building docs...) */
+.SearchProjectAll td .TableHeading,
+.SearchProjectAll .TableSubHeading {
+  background: var(--pd-tint);
+  color: var(--pd-primary);
+  border-left-color: var(--pd-primary-2);
+  border-radius: 8px 8px 0 0;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* Sub headings (h4) */
+.SearchProjectAll .headingBox {
+  display: inline-block;
+  margin: 26px 0 12px;
+  padding: 7px 18px;
+  background: var(--pd-tint);
+  color: var(--pd-primary);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 30px;
+  border: 1px solid #cfe0f1;
+}
+.SearchProjectAll .sub-heding {
+  display: inline-block;
+  margin: 18px 0 10px;
+  padding: 5px 16px;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pd-primary-2);
+  border-radius: 30px;
+}
+
+/* Plain h3 inside content (Project Litigation, etc.) */
+.SearchProjectAll .panel-body h3:not([class]) {
+  margin: 26px 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pd-primary);
+  padding-left: 12px;
+  border-left: 4px solid var(--pd-accent);
+}
+
+/* ================= Tables ================= */
+.SearchProjectAll .table-responsive {
+  margin-bottom: 22px;
+  background: #fff;
+  border: 1px solid var(--pd-line) !important;
+  border-radius: var(--pd-radius);
+  box-shadow: var(--pd-shadow);
+  overflow-x: auto;
+}
+/* nested wrapper = flat */
+.SearchProjectAll td .table-responsive,
+.SearchProjectAll .table-responsive .table-responsive {
+  box-shadow: none;
+  margin: 8px 0;
+}
+
+.SearchProjectAll .table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pd-text);
+}
+.SearchProjectAll .table > thead > tr > th,
+.SearchProjectAll .table > tbody > tr > td,
+.SearchProjectAll .table > tbody > tr > th {
+  padding: 12px 16px;
+  border: 1px solid var(--pd-line);
+  vertical-align: middle;
+}
+.SearchProjectAll .table > :first-child > tr:first-child > th,
+.SearchProjectAll .table > :first-child > tr:first-child > td { border-top: 0; }
+.SearchProjectAll .table tr > :first-child { border-left: 0; }
+.SearchProjectAll .table tr > :last-child { border-right: 0; }
+
+/* Normal header = soft tint */
+.SearchProjectAll .table > thead > tr > th {
+  background: var(--pd-tint);
+  color: var(--pd-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #c9d8e8;
+}
+
+/* Blue (inline-styled) header rows = dark gradient with accent underline */
+.SearchProjectAll .table tr[style*="337ab7"],
+.SearchProjectAll .table tr[style*="337ab7"] > th,
+.SearchProjectAll .table thead.colored > tr > th {
+  background: linear-gradient(120deg, var(--pd-primary), var(--pd-primary-2)) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  border-bottom: 3px solid var(--pd-accent) !important;
+  letter-spacing: 0.6px;
+}
+
+/* Zebra + hover */
+.SearchProjectAll .table > tbody > tr:nth-child(even) > td { background: #fafcfe; }
+.SearchProjectAll .table > tbody > tr:hover > td { background: #f1f7fd; }
+
+/* Key/Value tables: label column highlighted (sirf jahan header me ek hi th ho ya header na ho) */
+.SearchProjectAll .table:not(:has(thead th:nth-child(2))) > tbody > tr > td:nth-child(odd) {
+  background: var(--pd-tint);
+  color: var(--pd-primary);
+  font-weight: 600;
+  width: 22%;
+}
+
+/* Cost values */
+.SearchProjectAll .EstimatedAmount,
+.SearchProjectAll .EstimatedAmountNotsum {
+  display: inline-block;
+  min-width: 100px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--pd-primary);
+}
+.SearchProjectAll .EstimatedAmountNotsum { color: var(--pd-muted); font-weight: 600; }
+
+/* Total rows (inline bold rows) */
+.SearchProjectAll .table tr[style*="font-weight:bold"] > td {
+  background: #fff6e0 !important;
+  color: var(--pd-primary);
+  border-top: 2px solid var(--pd-accent);
+}
+
+/* Changes made (modification highlight) */
+.SearchProjectAll .changesMade,
+.SearchProjectAll .changesMade > td {
+  background: #fff3cd !important;
+  box-shadow: inset 3px 0 0 var(--pd-accent);
+}
+
+/* Allottee wrapper boxes (div.table.table-bordered) */
+.SearchProjectAll div.table.table-bordered {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--pd-line) !important;
+  border-radius: var(--pd-radius);
+  padding: 16px !important;
+  box-shadow: var(--pd-shadow);
+}
+.SearchProjectAll div.table.table-bordered > div { margin-bottom: 22px; }
+.SearchProjectAll div.table.table-bordered .TableHeading { margin-top: 0; }
+.SearchProjectAll div.table.table-bordered > div > table {
+  border: 1px solid var(--pd-line);
+  border-radius: 0 0 10px 10px;
+}
+
+/* ================= Buttons ================= */
+.SearchProjectAll .btn {
+  border-radius: 30px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 5px 18px;
+  transition: all 0.25s ease;
+}
+.SearchProjectAll .btn-primary,
+.SearchProjectAll .btn-success {
+  background: var(--pd-primary);
+  border: 1px solid var(--pd-primary);
+  color: #fff;
+}
+.SearchProjectAll .btn-success { background: #1f8a5b; border-color: #1f8a5b; }
+.SearchProjectAll .btn-primary:hover,
+.SearchProjectAll .btn-success:hover {
+  background: var(--pd-accent);
+  border-color: var(--pd-accent);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(244, 163, 0, 0.4);
+}
+.SearchProjectAll .btn-secondary {
+  background: var(--pd-tint);
+  border: 1px solid #c9d8e8;
+  color: var(--pd-primary);
+}
+.SearchProjectAll .btn-secondary:hover { background: var(--pd-primary); color: #fff; }
+.SearchProjectAll .btnAddMore { padding: 3px 10px; margin-left: 4px; }
+
+/* ================= Card-style info blocks ================= */
+/* Label / value (form-group) */
+.SearchProjectAll .form-group label,
+.SearchProjectAll .field .name {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pd-muted);
+}
+.SearchProjectAll .text-blk,
+.SearchProjectAll .approval { font-weight: 600; color: var(--pd-text); }
+
+/* Plotted approval boxes (3-column grid fields) */
+.SearchProjectAll .row-form .field {
+  background: var(--pd-tint);
+  border: 1px solid #d5e3f1;
+  border-top: 3px solid var(--pd-accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  height: 100%;
+}
+
+/* Encumbrance */
+.SearchProjectAll .encumbrance-section {
+  margin: 30px 0;
+  padding: 20px 24px;
+  background: linear-gradient(180deg, #fff, var(--pd-tint));
+  border: 1px solid var(--pd-line);
+  border-left: 5px solid var(--pd-accent);
+  border-radius: var(--pd-radius);
+  box-shadow: var(--pd-shadow);
+}
+.SearchProjectAll .encumbrance-section p.name {
+  color: var(--pd-primary) !important;
+  font-size: 17px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 14px;
+}
+.SearchProjectAll .encumbrance-section .form-group label { display: inline; margin-right: 6px; }
+
+/* Bank account captions (span before tables) */
+.SearchProjectAll .panel-body > div > span:first-child:not([class]) {
+  font-weight: 700;
+  color: var(--pd-primary);
+}
+
+/* File preview chips */
+.SearchProjectAll .file-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--pd-tint);
+  border: 1px solid #cfe0f1;
+  border-radius: 30px;
+}
+.SearchProjectAll .file-preview-toggle .open-url { color: var(--pd-primary-2); }
+.SearchProjectAll .file-preview-toggle .open-url:hover { color: var(--pd-accent); }
+
+/* Plain links inside tables (View / View Photo) */
+.SearchProjectAll td a:not(.btn) {
+  color: var(--pd-primary-2);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+.SearchProjectAll td a:not(.btn):hover { color: var(--pd-accent); }
+
+/* ================= Gantt chart ================= */
+.SearchProjectAll .gantt-row td:first-child {
+  font-weight: 700;
+  color: var(--pd-primary-2);
+  width: 70px;
+}
+.SearchProjectAll .gantt-row .milestone-text { font-weight: 600; }
+.SearchProjectAll input.form-control[type="date"][disabled] {
+  background: var(--pd-tint);
+  border: 1px solid #cfe0f1;
+  border-radius: 8px;
+  color: var(--pd-primary);
+  font-weight: 600;
+  opacity: 1;
+  cursor: default;
+}
+
+/* Remark text */
+.SearchProjectAll .panel-body > div > p {
+  background: #fff9e8;
+  border-left: 4px solid var(--pd-accent);
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+/* ================= Modal (Floor detail popup) ================= */
+.SearchProjectAll ~ .modal .modal-content,
+.modal .modal-content {
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(13, 59, 102, 0.3);
+}
+.modal .modal-header {
+  background: linear-gradient(120deg, #0d3b66, #145a9c);
+  color: #fff;
+  border: 0;
+  border-bottom: 4px solid #f4a300;
+  padding: 16px 22px;
+}
+.modal .modal-header .modal-title { color: #fff; font-weight: 700; }
+.modal .modal-header .close { color: #fff; opacity: 0.9; text-shadow: none; font-size: 26px; }
+.modal .modal-footer { background: #f4f7fb; border: 0; }
+
+/* ================= Responsive ================= */
+@media (max-width: 991px) {
+  .SearchProjectAll .row-form { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 767px) {
+  .SearchProjectAll { padding: 16px 0 40px; font-size: 13.5px; }
+  .SearchProjectAll .panel-body { padding: 14px; }
+  .SearchProjectAll .panel-primary > .panel-heading { font-size: 16px; padding: 14px 16px; }
+  .SearchProjectAll .mainHeading { font-size: 17px; gap: 10px; }
+  .SearchProjectAll .mainHeading::before { width: 36px; height: 36px; font-size: 14px; }
+  .SearchProjectAll .table > thead > tr > th,
+  .SearchProjectAll .table > tbody > tr > td { padding: 9px 10px; font-size: 13px; }
+  .SearchProjectAll .row-form { grid-template-columns: 1fr !important; }
+  .SearchProjectAll .TableHeading span { width: 100% !important; text-align: left !important; display: block !important; }
+  .SearchProjectAll .encumbrance-section { padding: 14px; }
+}
+
+/* ================= Print ================= */
+@media print {
+  .SearchProjectAll { background: #fff; padding: 0; }
+  .SearchProjectAll .breadcrumb,
+  .SearchProjectAll .btn { display: none !important; }
+  .SearchProjectAll .panel,
+  .SearchProjectAll .table-responsive { box-shadow: none; }
+  .SearchProjectAll .table-responsive { page-break-inside: avoid; }
+  .SearchProjectAll * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
