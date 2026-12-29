@@ -64,6 +64,7 @@ export class ReplyRespondantResponseComponent implements OnInit {
   responseData: any[] = [];
   IsSubmited: boolean = false;
   ComplaintTypeId: number = 0;
+  viewtype: string = '';
   constructor(private router: Router, private cdr: ChangeDetectorRef, private commonMasterService: CommonFunctionService, private homeService: HomeService, private toastr: ToastrService, private loaderService: LoaderService, private activatedRoute: ActivatedRoute, private routers: Router, private modalService: NgbModal, private fb: FormBuilder) {
 
   }
@@ -777,6 +778,8 @@ export class ReplyRespondantResponseComponent implements OnInit {
 
       this.loaderService.requestStarted();
 
+      this.viewtype = "ResponceDoc";
+
       const res: any = await this.homeService.Get_ViewReplyResponse(
         this.TempComplaintNo
       );
@@ -799,7 +802,9 @@ export class ReplyRespondantResponseComponent implements OnInit {
     debugger
     if (!item.filepath) return;
 
-    const fullUrl = (item.UserRoleid == 8 ? '/Content/uploads/ResponseDoc/' : '/Content/uploads/ReplyCumHearingResponseDoc/') + item.filepath;
+    let fullUrl = (this.viewtype == "ResponseDoc"
+      ? "/Content/uploads/ResponseDoc/"
+      : "/Content/uploads/ReplyCumHearingResponseDoc/") + item.filepath;
 
     window.open(this.docUrl + fullUrl, '_blank');
   }
