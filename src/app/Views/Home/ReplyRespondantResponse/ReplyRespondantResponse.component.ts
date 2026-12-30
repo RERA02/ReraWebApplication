@@ -778,7 +778,7 @@ export class ReplyRespondantResponseComponent implements OnInit {
 
       this.loaderService.requestStarted();
 
-      this.viewtype = "ResponceDoc";
+      this.viewtype = "ResponseDoc";
 
       const res: any = await this.homeService.Get_ViewReplyResponse(
         this.TempComplaintNo
